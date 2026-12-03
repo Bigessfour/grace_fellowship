@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+infra/lambda/node_modules/
+infra/upload.zip
+infra/packaged.yaml
+config.deploy.js

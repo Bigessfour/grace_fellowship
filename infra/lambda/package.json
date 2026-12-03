@@ -1,0 +1,11 @@
+{
+  "name": "grace-fellowship-upload",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.716.0",
+    "@aws-sdk/s3-request-presigner": "3.716.0"
+  }
+}

@@ -1,0 +1,22 @@
+---
+description: Follow WEBSITE-BRIEF.md on every page, copy, and style change. Do not invent facts the brief leaves blank.
+alwaysApply: true
+---
+
+# Website build brief
+
+Before adding or changing pages, sections, copy, or styles, read `WEBSITE-BRIEF.md`. Filled lines are decisions. Bracket placeholders are still blank.
+
+- Stop and ask when a required line is blank. Do not guess pages, headlines, colors, fonts, testimonials, prices, hours, awards, addresses, or contact details.
+- Build only the sections listed, in that order, with those headlines.
+- Use only assets named in the brief. Do not add unlisted stock photos, icons, or fonts.
+- Follow the stack and file list in the brief. Do not add a framework or build step unless the brief says so.
+- If motion is specified, include a `prefers-reduced-motion` fallback.
+- Before calling work done, check the Checks section: stated widths, and nothing the Do not include line forbids.
+
+```
+BAD: A warm, modern church homepage with testimonials and a service-times banner.
+GOOD: Sections and headlines from the brief only. Service times appear only if the brief states them.
+```
+
+When a decision changes, update `WEBSITE-BRIEF.md` first, then the site.

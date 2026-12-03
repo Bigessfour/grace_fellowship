@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload a sermon | Grace Fellowship Church</title>
+  <meta name="description" content="Pastor Shannon signs in and uploads a sermon video to the Grace Fellowship website.">
+  <link rel="icon" href="assets/logo.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="post">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.jpg" width="48" height="48" alt="">
+        <span>Grace Fellowship</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav aria-label="Primary">
+        <ul class="nav-list" id="site-nav" data-nav>
+          <li><a href="visit.html">Visit</a></li>
+          <li><a href="sermons.html">Sermons</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a class="nav-give" href="https://give.tithe.ly/?formId=b27fe5fe-6864-11ee-90fc-1260ab546d11">Give</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <div class="wrap section">
+      <p class="kicker">For Pastor Shannon</p>
+      <h1>Upload a sermon</h1>
+      <p class="lead">Sign in, choose the video, and write the weekly note. The file is stored for this website and shows up as a card in the sermon library.</p>
+      <p class="help">Use an MP4 when you can. The upload limit is 2 GB, sent in pieces so a slow connection can finish. This page is not a member login.</p>
+      <section data-login>
+        <p class="error" data-login-error role="alert"></p>
+        <form class="panel form-grid" data-login-form method="post" action="post.html">
+          <label>Username
+            <input name="username" autocomplete="username" required>
+          </label>
+          <label>Password
+            <input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="btn" type="submit">Sign in</button>
+        </form>
+        <form class="panel form-grid" data-new-password method="post" action="post.html" hidden>
+          <p>Choose a password you have not used here before. At least 12 characters, with an uppercase letter, a lowercase letter, and a number.</p>
+          <label>New password
+            <input name="newPassword" type="password" autocomplete="new-password" required>
+          </label>
+          <label>Type it again
+            <input name="confirmPassword" type="password" autocomplete="new-password" required>
+          </label>
+          <button class="btn" type="submit">Save password</button>
+        </form>
+      </section>
+      <section data-upload hidden>
+        <p>Signed in as <strong data-user></strong>. <button class="btn btn-ghost" type="button" data-logout>Sign out</button></p>
+        <form class="panel form-grid" data-upload-form method="post" action="post.html">
+          <label>Sermon title
+            <input name="title" required maxlength="140" autocomplete="off">
+          </label>
+          <label>Sermon date
+            <input name="date" type="date" required>
+          </label>
+          <label>Speaker
+            <input name="speaker" value="Shannon O'Bryan" autocomplete="name">
+          </label>
+          <label>Scripture, if you want it listed
+            <input name="scripture" maxlength="80" autocomplete="off">
+          </label>
+          <label>Weekly update
+            <textarea name="update" required></textarea>
+          </label>
+          <label>Video file
+            <input name="video" type="file" accept="video/mp4,video/webm,.mp4,.webm" required>
+          </label>
+          <progress data-progress max="100" value="0" hidden></progress>
+          <p class="error" data-error role="alert"></p>
+          <button class="btn" type="submit">Upload sermon</button>
+        </form>
+      </section>
+    </div>
+    <section class="band">
+      <div class="wrap section">
+        <h2>Already published</h2>
+        <div data-published></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Grace Fellowship Church</strong>
+        <p>1110 South 6th Street<br>Lamar, Colorado 81052</p>
+        <p>Sunday service, 9:00 a.m.<br>Wednesday Bible study, 6:30 p.m.</p>
+      </div>
+      <div>
+        <ul>
+          <li><a href="visit.html">Plan your visit</a></li>
+          <li><a href="expect.html">What to expect</a></li>
+          <li><a href="sermons.html">Sermon library</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="mailto:shannondobryan@yahoo.com">shannondobryan@yahoo.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li><a href="https://www.facebook.com/gflamar">Facebook</a></li>
+          <li><a href="https://www.instagram.com/gflamar/">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@gracefellowship2886">YouTube</a></li>
+          <li><a href="post.html" aria-current="page">Upload a sermon</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="legal">© <span data-year>2026</span> Grace Fellowship Church, Lamar, Colorado.</p>
+    </div>
+  </footer>
+  <script src="config.js"></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
