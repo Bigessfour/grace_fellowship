@@ -1,3 +1,139 @@
 {
-  "sermons": []
+  "sermons": [
+    {
+      "id": "2026-11-29-heart-transplant",
+      "date": "2026-11-29",
+      "title": "Heart Transplant",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ua6mddCqFkU"
+    },
+    {
+      "id": "2026-11-22-gods-way",
+      "date": "2026-11-22",
+      "title": "God's way",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=0RScxfJqaWw"
+    },
+    {
+      "id": "2026-11-15-the-battle-is-the-lords",
+      "date": "2026-11-15",
+      "title": "The Battle is the Lord's",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=OUd4SiLRe9E"
+    },
+    {
+      "id": "2026-11-08-walking-away-from-stress",
+      "date": "2026-11-08",
+      "title": "Walking Away from Stress",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=8ECqxf-ZN-c"
+    },
+    {
+      "id": "2026-11-01-activating-right-place-right-time",
+      "date": "2026-11-01",
+      "title": "Activating Right Place Right Time",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=wL1ik8ivLJ0"
+    },
+    {
+      "id": "2026-10-26-miracle-testimony",
+      "date": "2026-10-26",
+      "title": "Miracle Testimony",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=w3NezXrsgkc"
+    },
+    {
+      "id": "2026-10-18-right-place-right-time",
+      "date": "2026-10-18",
+      "title": "Right Place Right Time",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=E_MO7_weCss"
+    },
+    {
+      "id": "2026-10-11-humble-curiosity",
+      "date": "2026-10-11",
+      "title": "Humble Curiosity",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ugtS0S9V4KY"
+    },
+    {
+      "id": "2026-10-04-kings-and-priests",
+      "date": "2026-10-04",
+      "title": "Kings and Priests",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=JTMTdBaqgvk"
+    },
+    {
+      "id": "2026-09-27-unlimited-supply",
+      "date": "2026-09-27",
+      "title": "Unlimited Supply",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=LB3y6ko3uZM"
+    },
+    {
+      "id": "2026-09-20-this-is-very-shocking",
+      "date": "2026-09-20",
+      "title": "This is Very Shocking",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=8zwOgkdLkIg"
+    },
+    {
+      "id": "2026-09-17-shannon",
+      "date": "2026-09-17",
+      "title": "Shannon",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=SnBLLoAqYnU"
+    },
+    {
+      "id": "2026-09-13-hung-jury",
+      "date": "2026-09-13",
+      "title": "Hung Jury",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ARiGymKKM-g"
+    },
+    {
+      "id": "2026-09-06-the-weapon-that-will-make-a-way",
+      "date": "2026-09-06",
+      "title": "The Weapon that Will Make a Way",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=g61WFq_Vbws"
+    },
+    {
+      "id": "2026-09-04-shannon-9-4-26-short",
+      "date": "2026-09-04",
+      "title": "Shannon 9/4/26 - Short",
+      "speaker": "Shannon O'Bryan",
+      "scripture": "",
+      "update": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qz62TsoxzMQ"
+    }
+  ]
 }

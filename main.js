@@ -373,25 +373,61 @@
     var remove = options && options.remove
       ? '<p class="sermon-actions"><button class="btn sermon-remove" type="button" data-remove="' + escapeHtml(sermon.id) + '">Remove from library</button></p>'
       : "";
-    return '<article class="sermon-card">' + sermonPlayer(sermon) + '<div class="sermon-plate"><p class="meta">' + escapeHtml(formatDate(sermon.date)) + '</p><h3><a href="sermon.html?id=' + encodeURIComponent(sermon.id) + '">' + escapeHtml(sermon.title) + '</a></h3><p class="excerpt">' + escapeHtml(excerpt(sermon.update)) + '</p></div>' + remove + '</article>';
+    var note = sermon.update
+      ? escapeHtml(excerpt(sermon.update))
+      : "The weekly note is blank until Pastor Shannon writes it.";
+    return '<article class="sermon-card">' + sermonPlayer(sermon) + '<div class="sermon-plate"><p class="meta">' + escapeHtml(formatDate(sermon.date)) + '</p><h3><a href="sermon.html?id=' + encodeURIComponent(sermon.id) + '">' + escapeHtml(sermon.title) + '</a></h3><p class="excerpt">' + note + '</p></div>' + remove + '</article>';
   }
 
   function sermonDetail(sermon) {
     var scripture = sermon.scripture ? '<p class="meta">' + escapeHtml(sermon.scripture) + '</p>' : "";
-    return '<p class="meta">' + escapeHtml(formatDate(sermon.date)) + ' · ' + escapeHtml(sermon.speaker || "Shannon O'Bryan") + '</p>' + scripture + '<div class="sermon-player">' + sermonPlayer(sermon) + '</div>' + formatUpdate(sermon.update);
+    var note = sermon.update
+      ? formatUpdate(sermon.update)
+      : '<p class="help">The weekly note is blank. This is where Pastor Shannon writes the note for this week.</p>';
+    return '<p class="meta">' + escapeHtml(formatDate(sermon.date)) + ' · ' + escapeHtml(sermon.speaker || "Shannon O'Bryan") + '</p>' + scripture + '<div class="sermon-player">' + sermonPlayer(sermon, { embed: true }) + '</div>' + note;
   }
 
-  function sermonPlayer(sermon) {
+  function sermonPlayer(sermon, options) {
     var video = safeMedia(sermon.video, "videos");
     var poster = safeMedia(sermon.poster, "posters");
     if (video) {
       var type = /\.webm$/i.test(video) ? "video/webm" : "video/mp4";
       return '<video controls playsinline preload="metadata"' + (poster ? ' poster="' + escapeHtml(poster) + '"' : '') + '><source src="' + escapeHtml(video) + '" type="' + type + '"></video>';
     }
+    var youtube = youtubeId(sermon.youtubeUrl);
+    if (youtube && options && options.embed) {
+      return '<iframe class="youtube-frame" src="https://www.youtube-nocookie.com/embed/' + youtube + '" title="' + escapeHtml(sermon.title) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+    }
+    if (youtube) {
+      return '<a href="sermon.html?id=' + encodeURIComponent(sermon.id) + '"><img src="https://i.ytimg.com/vi/' + youtube + '/hqdefault.jpg" alt=""></a>';
+    }
     var facebook = parseFacebookUrl(sermon.facebookUrl);
     if (facebook) return '<p><a href="' + escapeHtml(facebook) + '">This older sermon is still on Facebook.</a></p>';
     if (poster) return '<img src="' + escapeHtml(poster) + '" alt="">';
     return '<p class="waiting">The video file is not on the site yet.</p>';
+  }
+
+  function youtubeId(value) {
+    var url;
+    try {
+      url = new URL(String(value).trim());
+    } catch (err) {
+      return "";
+    }
+    if (url.protocol !== "https:") return "";
+    var host = url.hostname.toLowerCase();
+    if (host.indexOf("www.") === 0) host = host.slice(4);
+    var id = "";
+    if (host === "youtu.be") id = url.pathname.slice(1);
+    else if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+      if (url.pathname === "/watch") id = url.searchParams.get("v") || "";
+      else if (url.pathname.indexOf("/embed/") === 0) id = url.pathname.slice(7);
+      else if (url.pathname.indexOf("/shorts/") === 0) id = url.pathname.slice(8);
+    } else {
+      return "";
+    }
+    id = id.split(/[?&#/]/)[0];
+    return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
   }
 
   function safeMedia(value, folder) {

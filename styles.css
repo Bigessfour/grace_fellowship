@@ -34,7 +34,7 @@ body {
   background: var(--surface);
   color: var(--ink);
   font-family: var(--body);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.6;
 }
 
@@ -53,8 +53,12 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--cross);
-  outline-offset: 3px;
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.site-header :focus-visible {
+  outline-color: var(--cross);
 }
 
 .skip {
@@ -344,8 +348,43 @@ h3 {
   background: rgba(251, 247, 241, 0.08);
 }
 
+.youtube-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+  background: #241815;
+}
+
 .sermon-player {
   margin: 0 0 var(--space-5);
+}
+
+.preview-note {
+  background: #fff4d8;
+  border-bottom: 4px solid var(--brand);
+  padding: 0.9rem 0;
+}
+
+.preview-note p {
+  margin: 0;
+}
+
+.directions {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: var(--paper);
+  border: 2px solid var(--brand);
+  border-radius: 0.4rem;
+}
+
+.directions p {
+  margin: 0.4rem 0 0;
+}
+
+.ask {
+  margin: 0 0 var(--space-3);
+  font-weight: 600;
 }
 
 progress {

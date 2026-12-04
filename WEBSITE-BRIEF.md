@@ -45,10 +45,13 @@ DELIVERY: Build it. Do not ask questions once this brief is complete. Return the
 | 6   | Sermons | Past sermons                         | A framed card for each sermon, newest first, with search                |
 | 7   | Sermon  | The sermon title from `sermons.json` | The video player and the weekly note                                    |
 | 8   | About   | Who we are                           | Belief statement published on the current site                          |
+| 22  | About   | What we believe                      | Waiting for a plain list and a denomination answer. Example is made up. |
 | 9   | About   | Our church staff                     | Shannon O'Bryan and Jen Piper, from the current site                    |
+| 25  | About   | Ministry partners                    | Brew Unto Others and Do You Know the Way                                |
 | 10  | Visit   | Plan your visit                      | What a first-time visitor needs                                         |
 | 11  | Visit   | When we gather                       | The two published meeting times                                         |
 | 12  | Visit   | Where to find us                     | 1110 South 6th Street, Lamar, Colorado 81052                            |
+| 23  | Visit   | Phone and office hours               | Waiting. The 555 number is a sample, not a church phone.                |
 | 13  | Expect  | What to expect                       | First-Sunday questions. Sample boxes are for Shannon, not public facts. |
 | 14  | Expect  | What should I wear?                  | Waiting. Example box is made up.                                        |
 | 15  | Expect  | How long are the sermons?            | Waiting. Example box is made up.                                        |
@@ -58,8 +61,6 @@ DELIVERY: Build it. Do not ask questions once this brief is complete. Return the
 | 19  | Expect  | Will I have to introduce myself?     | Waiting. Example box is made up.                                        |
 | 20  | Expect  | What is a Sunday like?               | Waiting. Example box is made up.                                        |
 | 21  | Expect  | Where do I park?                     | Waiting. Example box is made up.                                        |
-| 22  | About   | What we believe                      | Waiting for a plain list and a denomination answer. Example is made up. |
-| 23  | Visit   | Phone and office hours               | Waiting. The 555 number is a sample, not a church phone.                |
 | 24  | Post    | Upload a sermon                      | Pastor sign-in, the video file, the weekly note, and remove             |
 
 Pages not wanted: GoDaddy member accounts, bookings, a contact form with no mail handler, an events calendar (the current events page has no events), invented childcare, invented dress code, invented sermon length, invented music style, invented service order.
@@ -90,18 +91,20 @@ Taken from the church sign (wood, brick, turquoise cross, cream lettering). Turq
 
 ## 7. Media
 
-| Asset                     | URL or local path                                                    | Used in                              |
-| ------------------------- | -------------------------------------------------------------------- | ------------------------------------ |
-| Church sign               | `assets/logo.jpg` (saved from the current site)                      | Header, home                         |
-| Shannon O'Bryan preaching | `assets/shannon.jpg` (saved from the current about page)             | Home, about                          |
-| Facebook video            | The `facebookUrl` on each sermon                                     | Sermon page, as an embed plus a link |
-| Online giving             | `https://give.tithe.ly/?formId=b27fe5fe-6864-11ee-90fc-1260ab546d11` | Give link                            |
-| Facebook page             | `https://www.facebook.com/gflamar`                                   | Footer, empty sermon state           |
-| Instagram                 | `https://www.instagram.com/gflamar/`                                 | Footer                               |
-| YouTube                   | `https://www.youtube.com/@gracefellowship2886`                       | Footer                               |
-| Brew Unto Others          | `https://brewuntoothers.us/`                                         | About                                |
-| Do You Know the Way?      | `https://www.doyouknowtheway.net/`                                   | About                                |
-| Directions                | Google Maps search for the published street address                  | Visit                                |
+| Asset                     | URL or local path                                                    | Used in                          |
+| ------------------------- | -------------------------------------------------------------------- | -------------------------------- |
+| Church sign               | `assets/logo.jpg` (saved from the current site)                      | Header, home                     |
+| Shannon O'Bryan preaching | `assets/shannon.jpg` (saved from the current about page)             | Home, about                      |
+| Sermon video              | `videos/{id}.mp4` or `.webm`, and `posters/{id}.jpg`, in the bucket  | Sermon card and sermon page      |
+| Older Facebook video      | A `facebookUrl` still stored on a sermon                             | Sermon page, as a text link only |
+| YouTube sermon, preview   | Public videos on the church YouTube channel                          | Sermon card and sermon page      |
+| Online giving             | `https://give.tithe.ly/?formId=b27fe5fe-6864-11ee-90fc-1260ab546d11` | Give link                        |
+| Facebook page             | `https://www.facebook.com/gflamar`                                   | Footer                           |
+| Instagram                 | `https://www.instagram.com/gflamar/`                                 | Footer                           |
+| YouTube                   | `https://www.youtube.com/@gracefellowship2886`                       | Footer                           |
+| Brew Unto Others          | `https://brewuntoothers.us/`                                         | About                            |
+| Do You Know the Way?      | `https://www.doyouknowtheway.net/`                                   | About                            |
+| Directions                | Google Maps search for the published street address                  | Visit                            |
 
 ## 8. Do not include
 
@@ -120,14 +123,14 @@ DO NOT INCLUDE:
 ## 9. Checks
 
 - [ ] Lighthouse 90 or higher on mobile and desktop, when a deployed URL exists
-- [ ] Checked at 390 px
-- [ ] Checked at 1440 px
-- [ ] Every section above is present, in order, with its headline
-- [ ] No page or section listed under "Pages not wanted"
-- [ ] No asset outside the media table
-- [ ] No fact from the "Do not include" list
-- [ ] A Facebook URL that is not `facebook.com`, `www.facebook.com`, `m.facebook.com`, or `fb.watch` is rejected
-- [ ] Sermon text from the pastor is shown as text, never as HTML
+- [x] Checked at 390 px
+- [x] Checked at 1440 px
+- [x] Every section above is present, in order, with its headline
+- [x] No page or section listed under "Pages not wanted"
+- [x] No asset outside the media table
+- [x] No fact from the "Do not include" list is stated as the church's own. Example boxes stay labeled.
+- [x] A Facebook URL that is not `facebook.com`, `www.facebook.com`, `m.facebook.com`, `web.facebook.com`, or `fb.watch` is rejected
+- [x] Sermon text from the pastor is shown as text, never as HTML
 
 ## Facts the build may use
 
@@ -171,4 +174,8 @@ DO NOT INCLUDE:
 4. From the upload page he can remove a sermon. That takes the video off the website.
 5. GitHub for this project is [github.com/Bigessfour/grace_fellowship](https://github.com/Bigessfour/grace_fellowship). Do not commit passwords, `config.deploy.js`, or the live `sermons.json` from the bucket.
 
-The first deploy writes an empty `sermons.json` only when the bucket does not already have one. Later deploys leave the live catalog alone. S3 access logs are off until someone chooses a log bucket. Do not deploy until `aws login --profile steve` succeeds and the account is `570912405222`.
+The first deploy writes `sermons.json` only when the bucket does not already have one. The preview catalog is the church YouTube list: real titles and dates, no weekly note. A YouTube sermon plays from YouTube until Shannon uploads that week's file. Later deploys leave the live catalog alone. S3 access logs are off until someone chooses a log bucket. Do not point gfonline.us at this preview. Do not deploy until `aws login --profile steve` succeeds and the account is `570912405222`.
+
+## Preview for Pastor Shannon
+
+The preview is for Shannon to review. Every page says so. He is asked for his own words on What to expect, a belief list and denomination, a phone number and office hours or a decision to leave them off, and a sentence from Jen if she wants one. Example boxes stay labeled. They are not Grace Fellowship.

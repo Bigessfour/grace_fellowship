@@ -45,14 +45,10 @@ Resources:
             Status: Enabled
             AbortIncompleteMultipartUpload:
               DaysAfterInitiation: 1
-            Filter:
-              Prefix: ""
           - Id: expire-old-versions
             Status: Enabled
             NoncurrentVersionExpiration:
               NoncurrentDays: 30
-            Filter:
-              Prefix: ""
       Tags:
         - Key: project
           Value: grace-fellowship
@@ -129,8 +125,8 @@ Resources:
             Action: "s3:PutObject"
             Resource: !Sub "${MediaBucket.Arn}/*"
             Condition:
-              Null:
-                s3:x-amz-server-side-encryption-customer-algorithm: "false"
+              "Null":
+                "s3:x-amz-server-side-encryption-customer-algorithm": false
           - Sid: AllowCloudFrontRead
             Effect: Allow
             Principal:
